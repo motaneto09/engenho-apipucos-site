@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Engenho Apipucos - Eventos</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div id="popup-sazonal" class="popup-overlay active">
+  <div class="popup-box">
+    <span class="popup-close-btn" onclick="fecharPopupSazonal()">&times;</span>
+    
+    <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=500&q=80" alt="Ação Sazonal" class="popup-img">
+    
+    <a href="#orcamento" class="popup-action-btn" onclick="fecharPopupSazonal()">
+      💬 Fale Conosco
+    </a>
+  </div>
+</div>
+
+  <header>
+    <div class="header-spacer"></div>
+  </header>
+
+  <main class="content-wrapper">
+    
+    <section>
+      <h2>Tipos de Eventos</h2>
+      <div class="cards">
+        <div class="card" onclick="abrirModal('modal-casamentos')">💍 Casamentos</div>
+        <div class="card" onclick="abrirModal('modal-aniversarios')">🎂 Aniversários</div>
+        <div class="card" onclick="abrirModal('modal-corporativo')">🏢 Corporativo</div>
+        <div class="card" onclick="abrirModal('modal-formaturas')">🎓 Formaturas</div>
+        <div class="card" onclick="abrirModal('modal-shows')">🎸 Shows e Concertos</div>
+      </div>
+    </section>
+
+    <section class="about">
+      <h2>Sobre o Espaço</h2>
+      <p>
+        O Engenho Apipucos é um espaço exclusivo para eventos sociais e corporativos,
+        oferecendo natureza, estrutura completa e ambiente sofisticado para momentos inesquecíveis.
+      </p>
+    </section>
+
+    <section class="gallery-section">
+      <h2>Galeria de Fotos</h2>
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1503437313881-503a91226402?auto=format&fit=crop&w=600&q=80" alt="Espaço Interno">
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=600&q=80" alt="Decoração Recepção">
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=600&q=80" alt="Mesa de Doces">
+        </div>
+      </div>
+    </section>
+
+    <section id="orcamento" class="form-section">
+      <h2>Solicitar Orçamento</h2>
+      <div class="form-container">
+        <div class="input-group">
+          <label for="nome">Seu Nome</label>
+          <input type="text" id="nome" placeholder="Ex: Maria Silva">
+        </div>
+        
+        <div class="input-group">
+          <label for="telefone">WhatsApp</label>
+          <input type="text" id="telefone" placeholder="Ex: (81) 99745-3250">
+        </div>
+        
+        <div class="input-group">
+          <label for="evento">Tipo de Evento</label>
+          <select id="evento">
+            <option value="" disabled selected>Selecione uma opção</option>
+            <option value="Casamento">Casamento</option>
+            <option value="Aniversário">Aniversário</option>
+            <option value="Corporativo">Corporativo</option>
+            <option value="Formatura">Formatura</option>
+            <option value="Shows">Shows e Concertos</option>
+          </select>
+        </div>
+
+        <div class="input-group">
+          <label for="data">Data do Evento</label>
+          <input type="date" id="data">
+        </div>
+
+        <div class="input-group">
+          <label for="convidados">Número de Convidados</label>
+          <input type="number" id="convidados" placeholder="Ex: 150">
+        </div>
+
+        <div class="input-group full-width">
+          <label for="mensagem">Detalhes Adicionais</label>
+          <textarea id="mensagem" placeholder="Conte-nos mais sobre o seu evento..."></textarea>
+        </div>
+
+        <button class="whatsapp-btn" onclick="enviarWhatsApp()">
+          💬 Enviar Proposta via WhatsApp
+        </button>
+      </div>
+    </section>
+
+    <section class="contact-location">
+      <h2>Contato & Localização</h2>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h3>Fale Conosco</h3>
+          <p class="contact-item"><strong>📍 Endereço:</strong><br>Rua Dois Irmãos, 523 - Apipucos, Recife - PE</p>
+          <p class="contact-item"><strong>📞 Telefone/WhatsApp:</strong><br><a href="https://wa.me/5581997453250" target="_blank">(81) 99745-3250</a></p>
+          <p class="contact-item"><strong>✉️ E-mail:</strong><br><a href="mailto:engenhoapipucosrecepcoes@gmail.com">engenhoapipucosrecepcoes@gmail.com</a></p>
+          
+          <div class="social-buttons-container">
+            <a href="https://www.instagram.com/engenhoapipucos?igsh=MTBqeGY3dzFidmJzNw==" class="social-circle-btn" target="_blank" title="Instagram">
+            <svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204 013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+            </a>
+  
+            <a href="https://www.facebook.com/share/1J9pyQdV6Y/" class="social-circle-btn" target="_blank" title="Facebook">
+            <svg viewBox="0 0 24 24" width="20" height="20"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="map-container">
+    <iframe
+        src="https://maps.google.com/maps?hl=pt-BR&q=Rua%20Dois%20Irm%C3%A3os%20523%20Apipucos%20Recife%20PE&t=&z=16&output=embed"
+        loading="lazy"
+        allowfullscreen>
+    </iframe>
+</div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="modal-casamentos" class="modal-overlay" onclick="fecharModalFora(event, 'modal-casamentos')">
+    <div class="modal-content">
+      <span class="modal-close" onclick="fecharModal('modal-casamentos')">&times;</span>
+      <div class="modal-body">
+        <span class="modal-icon">💍</span>
+        <h3>Casamentos no Engenho</h3>
+        <p>Viva o dia mais importante da sua vida em um cenário deslumbrante que une o charme histórico à sofisticação. Nossa estrutura oferece lounges integrados à natureza, perfeitos para cerimônias ao ar livre e recepções inesquecíveis.</p>
+        <a href="#orcamento" class="modal-btn" onclick="fecharModal('modal-casamentos')">Solicitar Orçamento para Casamento</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-aniversarios" class="modal-overlay" onclick="fecharModalFora(event, 'modal-aniversarios')">
+    <div class="modal-content">
+      <span class="modal-close" onclick="fecharModal('modal-aniversarios')">&times;</span>
+      <div class="modal-body">
+        <span class="modal-icon">🎂</span>
+        <h3>Aniversários e Datas Especiais</h3>
+        <p>Celebre a vida ao lado de quem você ama! Seja um aniversário de 15 anos clássico, uma festa temática ou uma comemoração intimista, o Engenho Apipucos se adapta perfeitamente ao estilo do seu evento.</p>
+        <a href="#orcamento" class="modal-btn" onclick="fecharModal('modal-aniversarios')">Solicitar Orçamento para Aniversário</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-corporativo" class="modal-overlay" onclick="fecharModalFora(event, 'modal-corporativo')">
+    <div class="modal-content">
+      <span class="modal-close" onclick="fecharModal('modal-corporativo')">&times;</span>
+      <div class="modal-body">
+        <span class="modal-icon">🏢</span>
+        <h3>Eventos Corporativos</h3>
+        <p>O ambiente ideal para palestras, workshops, confraternizações e lançamentos de marcas. Oferecemos privacidade, excelente localização em Recife e toda a infraestrutura técnica e de espaço que a sua empresa precisa.</p>
+        <a href="#orcamento" class="modal-btn" onclick="fecharModal('modal-corporativo')">Solicitar Orçamento Corporativo</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-formaturas" class="modal-overlay" onclick="fecharModalFora(event, 'modal-formaturas')">
+    <div class="modal-content">
+      <span class="modal-close" onclick="fecharModal('modal-formaturas')">&times;</span>
+      <div class="modal-body">
+        <span class="modal-icon">🎓</span>
+        <h3>Formaturas de Destaque</h3>
+        <p>A coroação de anos de esforço merece uma comemoração à altura. Salões amplos para receber seus convidados com total conforto, segurança e a sofisticação que este marco exige.</p>
+        <a href="#orcamento" class="modal-btn" onclick="fecharModal('modal-formaturas')">Solicitar Orçamento para Formatura</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-shows" class="modal-overlay" onclick="fecharModalFora(event, 'modal-shows')">
+    <div class="modal-content">
+      <span class="modal-close" onclick="fecharModal('modal-shows')">×</span>
+      <div class="modal-body">
+        <span class="modal-icon">🎸</span>
+        <h3>Shows e Concertos</h3>
+        <p>A atmosfera perfeita para grandes espetáculos, festivais de música e apresentações ao vivo. O Engenho Apipucos conta com excelente acústica natural, espaço amplo para palco, backstage estruturado e total segurança para o seu público vibrar do início ao fim.</p>
+        <a href="#orcamento" class="modal-btn" onclick="fecharModal('modal-shows')">Solicitar Orçamento para Show</a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2026 Engenho Apipucos - Todos os direitos reservados.</p>
+  </footer>
+
+  <a class="floating-whatsapp" href="#" onclick="enviarWhatsApp()">💬</a>
+
+  <script>
+    function abrirModal(idModal) {
+      document.getElementById(idModal).classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+    function fecharModal(idModal) {
+      document.getElementById(idModal).classList.remove('active');
+      document.body.style.overflow = 'auto';
+    }
+    function fecharModalFora(event, idModal) {
+      if (event.target.id === idModal) fecharModal(idModal);
+    }
+    function enviarWhatsApp() {
+      let nome = document.getElementById("nome").value;
+      let telefone = document.getElementById("telefone").value;
+      let evento = document.getElementById("evento").value;
+      let data = document.getElementById("data").value;
+      let convidados = document.getElementById("convidados").value;
+      let mensagem = document.getElementById("mensagem").value;
+      let texto = `Olá! Gostaria de um orçamento:\n\nNome: ${nome}\nWhatsApp: ${telefone}\nEvento: ${evento}\nData: ${data}\nConvidados: ${convidados}\nMensagem: ${mensagem}`;
+      window.open("https://wa.me/5581997453250?text=" + encodeURIComponent(texto), "_blank");
+    }
+  
+  // Função para fechar o Popup Sazonal
+function fecharPopupSazonal() {
+  document.getElementById('popup-sazonal').classList.remove('active');
+  document.getElementById('popup-sazonal').style.display = 'none';
+}
+  
+  </script>
+</body>
+</html>
