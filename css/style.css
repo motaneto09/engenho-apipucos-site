@@ -350,29 +350,43 @@ footer {
 
 /* --- Responsividade Geral --- */
 @media (max-width: 768px) {
-  .contact-grid { grid-template-columns: 1fr; gap: 30px; }
+  /* Força o container a empilhar em telas pequenas */
+  .contact-grid { 
+    display: flex !important;
+    flex-direction: column !important; 
+    gap: 30px; 
+  }
+  
+  /* Faz o texto e o mapa ocuparem a largura total no celular */
+  .contact-info, .map-container {
+    width: 100% !important;
+  }
+
   .form-container { grid-template-columns: 1fr; padding: 25px 20px; }
   .full-width, .whatsapp-btn { grid-column: span 1; }
-
+  
   header {
     height: 45vh; /* Ajusta a proporção da altura para telas pequenas */
     background-position: center center; /* Mantém o foco central da imagem */
   }
 }
 
-.contact-grid{
-    display:flex;
-    align-items:flex-start;
-    justify-content:space-between;
-    gap:60px;
-}
+/* --- Configuração para Computadores (Telas Maiores) --- */
+@media (min-width: 769px) {
+  .contact-grid {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 60px;
+  }
 
-.contact-info{
-    width:45%;
-}
+  .contact-info {
+    width: 45%;
+  }
 
-.map-container{
-    width:55%;
+  .map-container {
+    width: 55%;
+  }
 }
 
 .map-container iframe{
