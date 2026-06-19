@@ -55,20 +55,56 @@
       </p>
     </section>
 
-    <section class="gallery-section">
-      <h2>Galeria de Fotos</h2>
-      <div class="gallery-grid">
-        <div class="gallery-item">
-          <img src="https://images.unsplash.com/photo-1503437313881-503a91226402?auto=format&fit=crop&w=600&q=80" alt="Espaço Interno">
-        </div>
-        <div class="gallery-item">
-          <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=600&q=80" alt="Decoração Recepção">
-        </div>
-        <div class="gallery-item">
-          <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=600&q=80" alt="Mesa de Doces">
-        </div>
-      </div>
-    </section>
+    <section class="gallery">
+  <h2>Galeria de Fotos</h2>
+  <div class="gallery-grid">
+    
+    <div class="gallery-item">
+      <img src="img/a.jpg" alt="Espaço Engenho" onclick="abrirFotoModal(this.src)">
+    </div>
+    
+    <div class="gallery-item">
+      <img src="img/b.jpg" alt="Espaço Engenho" onclick="abrirFotoModal(this.src)">
+    </div>
+    
+    <div class="gallery-item">
+      <img src="img/c.jpg" alt="Espaço Engenho" onclick="abrirFotoModal(this.src)">
+    </div>
+
+    <div class="gallery-item">
+      <img src="img/d.jpg" alt="Espaço Engenho" onclick="abrirFotoModal(this.src)">
+    </div>
+
+    <div class="gallery-item">
+      <img src="img/e.jpg" alt="Espaço Engenho" onclick="abrirFotoModal(this.src)">
+    </div>
+
+    <div class="gallery-item">
+      <img src="img/f.jpg" alt="Espaço Engenho" onclick="abrirFotoModal(this.src)">
+    </div>
+
+    <div class="gallery-item">
+      <img src="img/g.jpg" alt="Espaço Engenho" onclick="abrirFotoModal(this.src)">
+    </div>
+
+    <div class="gallery-item">
+      <img src="img/h.jpg" alt="Espaço Engenho" onclick="abrirFotoModal(this.src)">
+    </div>
+
+    <div class="gallery-item">
+      <img src="img/i.jpg" alt="Espaço Engenho" onclick="abrirFotoModal(this.src)">
+    </div>
+
+  </div>
+</section>
+
+<div id="modal-galeria" class="modal-overlay" onclick="fecharFotoModal()">
+  <span class="modal-close" onclick="fecharFotoModal()">&times;</span>
+  
+  <div class="modal-content" style="max-width: 550px; padding: 8px; background: white; border-radius: 12px; box-shadow: 0 8px 30px rgba(0,0,0,0.4);" onclick="event.stopPropagation()">
+    <img id="img-modal-target" src="" style="width: 100%; height: auto; display: block; border-radius: 8px;">
+  </div>
+</div>
 
     <section id="orcamento" class="form-section">
       <h2>Solicitar Orçamento</h2>
@@ -219,13 +255,16 @@
       document.getElementById(idModal).classList.add('active');
       document.body.style.overflow = 'hidden';
     }
+    
     function fecharModal(idModal) {
       document.getElementById(idModal).classList.remove('active');
       document.body.style.overflow = 'auto';
     }
+    
     function fecharModalFora(event, idModal) {
       if (event.target.id === idModal) fecharModal(idModal);
     }
+    
     function enviarWhatsApp() {
       let nome = document.getElementById("nome").value;
       let telefone = document.getElementById("telefone").value;
@@ -237,12 +276,23 @@
       window.open("https://wa.me/5581997453250?text=" + encodeURIComponent(texto), "_blank");
     }
   
-  // Função para fechar o Popup Sazonal
-function fecharPopupSazonal() {
-  document.getElementById('popup-sazonal').classList.remove('active');
-  document.getElementById('popup-sazonal').style.display = 'none';
-}
+    // Função para fechar o Popup Sazonal
+    function fecharPopupSazonal() {
+      document.getElementById('popup-sazonal').classList.remove('active');
+      document.getElementById('popup-sazonal').style.display = 'none';
+    }
   
-  </script>
+    /* 👇 AS FUNÇÕES DA GALERIA ADICIONADAS AQUI 👇 */
+    function abrirFotoModal(caminhoDaImagem) {
+      document.getElementById('img-modal-target').src = caminhoDaImagem;
+      document.getElementById('modal-galeria').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+  
+    function fecharFotoModal() {
+      document.getElementById('modal-galeria').classList.remove('active');
+      document.body.style.overflow = 'auto';
+    }
+</script>
 </body>
 </html>

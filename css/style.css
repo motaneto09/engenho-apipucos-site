@@ -477,3 +477,19 @@ footer {
 .popup-action-btn:hover {
   background: #1ebd58;
 }
+
+/* --- Efeito de Borda e Zoom na Galeria --- */
+
+/* Configura uma transição suave para as fotos */
+.gallery-grid .gallery-item img {
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+/* Aplica a borda, sombra e zoom quando passa o mouse */
+.gallery-grid .gallery-item img:hover {
+  border: 3px solid #6a4c2f; /* Borda marrom elegante */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3); /* Sombra ao redor */
+  transform: scale(1.03); /* Zoom sutil de 3% */
+  border-radius: 8px; /* Garante que os cantos continuem arredondados */
+}
