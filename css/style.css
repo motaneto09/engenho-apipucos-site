@@ -397,18 +397,20 @@ footer {
     box-shadow:0 4px 12px rgba(0,0,0,.15);
 }
 
-/* ================= ESTILO DO POPUP SAZONAL ================= */
+/* ================= ESTILO DO POPUP SAZONAL - ATUALIZADO ================= */
 
-/* Fundo escuro que bloqueia o site atrás */
+/* Fundo escuro com desfoque ultra moderno */
 .popup-overlay {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  background: rgba(0, 0, 0, 0.7); /* Fundo preto elegante com transparência */
-  z-index: 99999; /* Fica acima de tudo, inclusive dos outros modais */
-  display: none; /* Escondido por padrão */
+  background: rgba(20, 15, 16, 0.6); /* Tom escuro suave */
+  backdrop-filter: blur(8px); /* ✨ O efeito de desfoque elegante no fundo */
+  -webkit-backdrop-filter: blur(8px); /* Compatibilidade para Safari */
+  z-index: 99999;
+  display: none;
   align-items: center;
   justify-content: center;
   padding: 20px;
@@ -421,75 +423,73 @@ footer {
 
 /* Caixa centralizada do Cartaz */
 .popup-box {
-  background: white;
+  background: transparent; /* Permite que o design do panfleto mande no visual */
   width: 100%;
-  max-width: 420px; /* Tamanho ideal para panfletos e cartazes virtuais */
-  border-radius: 12px;
+  max-width: 420px;
+  border-radius: 16px;
   overflow: hidden;
   position: relative;
-  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
   text-align: center;
-  animation: abrirPopup 0.4s ease forwards;
+  animation: abrirPopup 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* Efeito de surgimento suave */
+/* Efeito de surgimento suave com leve subida */
 @keyframes abrirPopup {
-  from { transform: scale(0.8); opacity: 0; }
-  to { transform: scale(1); opacity: 1; }
+  from { transform: scale(0.95) translateY(15px); opacity: 0; }
+  to { transform: scale(1) translateY(0); opacity: 1; }
 }
 
-/* Botão de Fechar (X) discreto e elegante */
+/* Botão de Fechar (X) - reposicionado para melhor leitura */
 .popup-close-btn {
   position: absolute;
-  top: 10px;
-  right: 15px;
-  font-size: 32px;
-  color: white;
+  top: 15px;
+  right: 20px;
+  font-size: 36px;
+  color: #800020; /* Cor bordô para combinar com o panfleto */
   cursor: pointer;
-  text-shadow: 0 2px 4px rgba(0,0,0,0.6); /* Garante leitura se a foto for clara */
   z-index: 10;
-  transition: transform 0.2s;
+  transition: transform 0.2s, color 0.2s;
+  line-height: 1;
 }
 
 .popup-close-btn:hover {
-  transform: scale(1.1);
+  transform: scale(1.15);
+  color: #4a0012;
 }
 
-/* Imagem/Cartaz que se adapta ao tamanho da caixinha */
+/* Imagem do Cartaz */
 .popup-img {
   width: 100%;
   height: auto;
   display: block;
 }
 
-/* Botão Fale Conosco embaixo da foto */
+/* ✨ Botão Fale Conosco Premium e Flutuante */
 .popup-action-btn {
-  display: block;
-  background: #25D366; /* Verde WhatsApp corporativo */
+  position: absolute;
+  bottom: 25px; /* Posicionado cirurgicamente sobre a faixa bordô */
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-block;
+  background: #25D366; /* Mantém o verde oficial do WhatsApp */
   color: white;
   text-decoration: none;
-  padding: 15px;
+  padding: 12px 35px;
   font-weight: 600;
-  font-size: 16px;
-  transition: background 0.2s;
+  font-size: 15px;
+  border-radius: 50px; /* Botão totalmente arredondado e moderno */
+  box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+  transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+  white-space: nowrap;
 }
 
 .popup-action-btn:hover {
   background: #1ebd58;
+  transform: translateX(-50%) translateY(-2px); /* Efeito de flutuar ao passar o mouse */
+  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.6);
 }
 
-/* --- Efeito de Borda e Zoom na Galeria --- */
-
-/* Configura uma transição suave para as fotos */
-.gallery-grid .gallery-item img {
-  transition: all 0.3s ease;
-  cursor: pointer;
-}
-
-/* Aplica a borda, sombra e zoom quando passa o mouse */
-.gallery-grid .gallery-item img:hover {
-  border: 3px solid #6a4c2f; /* Borda marrom elegante */
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3); /* Sombra ao redor */
-  transform: scale(1.03); /* Zoom sutil de 3% */
-  border-radius: 8px; /* Garante que os cantos continuem arredondados */
+.popup-action-btn:active {
+  transform: translateX(-50%) translateY(0);
 }
